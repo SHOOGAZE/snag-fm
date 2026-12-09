@@ -26,29 +26,37 @@ A single-file pocket internet radio for people who dig for music, drawn as a sma
 ## Screenshots
 
 <p align="center">
-  <img src="screenshots/00-start.png" alt="Start-up" width="30%">
-  <img src="screenshots/01-off.png" alt="Off" width="30%">
-  <img src="screenshots/02-teal.png" alt="Teal" width="30%">
-  <img src="screenshots/03-amber.png" alt="Amber" width="30%">
+  <img src="screenshots/00-start.png" alt="Start-up" width="22%">
+  <img src="screenshots/01-off.png" alt="Off" width="22%">
 </p>
-<p align="center"><sub>Start-up &nbsp;·&nbsp; Off &nbsp;·&nbsp; Teal &nbsp;·&nbsp; Amber</sub></p>
+<p align="center"><sub>Start-up &nbsp;·&nbsp; Off</sub></p>
+
+### Teal
 
 <p align="center">
-  <img src="screenshots/04-catch.png" alt="Catch" width="30%">
-  <img src="screenshots/05-stations.png" alt="Stations" width="30%">
-  <img src="screenshots/06-finds.png" alt="Finds" width="30%">
+  <img src="screenshots/teal/1-on.png" alt="On" width="15%">
+  <img src="screenshots/teal/2-catch.png" alt="Catch" width="15%">
+  <img src="screenshots/teal/3-stations.png" alt="Stations" width="15%">
+  <img src="screenshots/teal/4-finds.png" alt="Finds" width="15%">
+  <img src="screenshots/teal/5-help.png" alt="How it works" width="15%">
 </p>
-<p align="center"><sub>Catch &nbsp;·&nbsp; Stations &nbsp;·&nbsp; Finds</sub></p>
+
+### Amber
 
 <p align="center">
-  <img src="screenshots/08-help.png" alt="How it works" width="30%">
+  <img src="screenshots/amber/1-on.png" alt="On" width="15%">
+  <img src="screenshots/amber/2-catch.png" alt="Catch" width="15%">
+  <img src="screenshots/amber/3-stations.png" alt="Stations" width="15%">
+  <img src="screenshots/amber/4-finds.png" alt="Finds" width="15%">
+  <img src="screenshots/amber/5-help.png" alt="How it works" width="15%">
 </p>
-<p align="center"><sub>How it works</sub></p>
+<p align="center"><sub>On &nbsp;·&nbsp; Catch &nbsp;·&nbsp; Stations &nbsp;·&nbsp; Finds &nbsp;·&nbsp; How it works</sub></p>
 
 ### Landscape
 
 <p align="center">
-  <img src="screenshots/07-landscape.png" alt="Landscape" width="75%">
+  <img src="screenshots/teal/6-landscape.png" alt="Landscape, teal" width="45%">
+  <img src="screenshots/amber/6-landscape.png" alt="Landscape, amber" width="45%">
 </p>
 
 <sub>Track titles in the screenshots are sample data. The screenshots show the VOL wheel; on iPhone and iPad its place reads S-115.</sub>

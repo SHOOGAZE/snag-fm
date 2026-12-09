@@ -380,10 +380,11 @@ function module(){
 const GLYPH={S:['01111','10000','10000','01110','00001','00001','11110'],N:['10001','11001','11001','10101','10011','10011','10001'],
   A:['01110','10001','10001','11111','10001','10001','10001'],G:['01110','10001','10000','10111','10001','10001','01110']};
 const dot=(x,y)=>C(x+2.2,y+3.2,5.1,'#000','opacity=".6"')+C(x,y,4.7,'url(#dome)')+C(x-1.4,y-1.6,1.3,'#fff','opacity=".22"');
-const brand=(x,y,p=11.6)=>`<g aria-label="SNAG">`+[...'SNAG'].map((ch,i)=>GLYPH[ch].map((row,r)=>[...row].map((v,c)=>v==='1'?dot(x+i*(p*4+32)+c*p,y+r*p):'').join('')).join('')).join('')+'</g>';
+const brand=(x,y)=>{const T=(dx,dy,a)=>`<text x="${x+dx}" y="${y+dy}" ${a}>SNAG</text>`;
+const f='font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-weight="700" font-size="86" letter-spacing="10"';return `<g aria-label="SNAG">`+T(-1.8,-2.2,f+' fill="#000" opacity=".9"')+T(1.4,1.8,f+' fill="#a8a8ac" opacity=".8"')+T(0,0,f+' fill="#202021"')+'</g>';};
 function header(){
   const k=K;
-  return brand(134,166)
+  return brand(134,240)
   +cap_(886,218,'POWER',39,k.ink,'text-anchor="end" font-weight="500"')+C(927,204,28,'url(#ledglow)','id="ledhalo"')+C(927,204,15,'#2a0e04','id="led" stroke="#000" stroke-opacity=".35" stroke-width="2"')
   +`<g class="k" data-act="light">`+seam(982,168,150,74,16)+face(982,168,150,74,16,8)+cap_(1057,214,'LIGHT',35,K.keyInk,mid+' '+SANS)+'</g></g>';
 }
