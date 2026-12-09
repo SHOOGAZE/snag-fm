@@ -21,7 +21,7 @@ A single-file pocket internet radio for people who dig for music, drawn as a sma
 - **Easy on the battery**: the case is redrawn only while something moves, and the click engine sleeps when untouched
 - **Local**: presets, favourites and finds stay in your browser, no account
 
-32 stations · 6 bands · interface in EN / RU · portrait and landscape · lock screen controls where the browser supports them.
+31 stations · 6 bands · interface in EN / RU · portrait and landscape · lock screen controls where the browser supports them.
 
 ## Screenshots
 
@@ -58,7 +58,7 @@ A single-file pocket internet radio for people who dig for music, drawn as a sma
 | Band | Stations |
 |---|---|
 | Freeform | WFMU, Give the Drummer, Sheena's Jungle Room, FIP, NTS 1, NTS 2, Noods, LYL Radio |
-| Club | Rinse FM, Kiosk Radio, Refuge Worldwide, Echobox, Operator, Intergalactic FM |
+| Club | Rinse FM, Kiosk Radio, Refuge Worldwide, Operator, Intergalactic FM |
 | Experimental | dublab, Resonance FM, Cashmere Radio, NTS Slow Focus, The Tube, Memory Lane |
 | Global & Jazz | Worldwide FM, NTS Expansions, Sweat, Island Time |
 | Hip-Hop & Soul | NTS Rap House, Low Key, FIP Hip-Hop, NTS Feelings |
