@@ -153,16 +153,19 @@ const isFav=()=>!!cur&&favs.includes(cur.id), mins=()=>end?Math.max(1,Math.ceil(
 
 // ---------- sound ----------
 const GAIN={down:.22,up:.12,tick:.1,light:.2,out:.18,'in':.18,catch:.25,power:.22,static:.09};
-let ac_=null,buf={},noise=null;
+let ac_=null,buf={},noise=null,napT=0;
+// the click engine keeps the audio hardware awake, so it goes to sleep when the keys are left alone
+function nap(){clearTimeout(napT);napT=setTimeout(()=>{if(!noise)ac_.suspend()},15000)}
 // browsers only let audio start from a touch, so this runs on every press
 function unlock(){
   if(!ac_){const A=window.AudioContext||window.webkitAudioContext;if(!A)return;ac_=new A();
     for(const k in SND)ac_.decodeAudioData(Uint8Array.from(atob(SND[k]),c=>c.charCodeAt(0)).buffer,d=>buf[k]=d,()=>{})}
   if(ac_.state!=='running')ac_.resume();
+  nap();
 }
 for(const e of ['pointerdown','pointerup','keydown'])document.addEventListener(e,unlock,true);
 function voice(k,rate,loud){const s=ac_.createBufferSource(),g=ac_.createGain();s.buffer=buf[k];s.playbackRate.value=rate;g.gain.value=loud;s.connect(g).connect(ac_.destination);return{s,g}}
-function sfx(k,rate=1){if(!ac_||!buf[k])return;voice(k,rate*(.98+Math.random()*.04),GAIN[k]).s.start()}
+function sfx(k,rate=1){if(!ac_||!buf[k])return;if(ac_.state!=='running')ac_.resume();nap();voice(k,rate*(.98+Math.random()*.04),GAIN[k]).s.start()}
 // static between stations: fades in while tuning, gone once on air (and never longer than a few seconds)
 function hiss(onoff){
   if(!ac_||!buf.static)return;
@@ -502,6 +505,9 @@ let hop=[[0,0],[0,0]],press=null,timer,downEl=null,els={},drag=null,coast=false,
 // the wheel runs through the stations of the selected band only
 const bandList=()=>{const v=visible();return v.length?v:ST};
 const posOf=i=>Math.max(0,bandList().indexOf(ST[i]));
+// battery: draw only what changed, and only as often as something is actually moving
+let loopT=0,loopR=0;
+function put(el,k,v){v=String(v);const c=el._c||(el._c={});if(c[k]!==v){c[k]=v;el.setAttribute(k,v)}}
 const spring=(s,dt)=>{s.v+=((s.t-s.x)*s.k-s.v*s.d)*dt;s.x+=s.v*dt};
 function fit(el,text){
   const w=+el.dataset.w,base=+(el.dataset.s||(el.dataset.s=el.getAttribute('font-size')));
@@ -539,6 +545,7 @@ function setDigits(text){
 }
 function paint(){
   const E=els.id;if(!E||booting)return;
+  wake();
   const s=ST[shown],hunting=(drag&&drag.type==='wheel')||coast,known=cur||hunting,t=track();
   setDigits(known?freq(shown):'  .'+' ');
   E.band.textContent={'':'ALL',f:'FREEFORM',c:'CLUB',x:'EXPER.',g:'GLOBAL',h:'HIP-HOP',r:'GUITAR','*':'★ FAV'}[tab];
@@ -578,16 +585,16 @@ function endBoot(){
 function lamps(){
   const E=els.id,dead_=state==='dead',hunting=on&&state!=='air';
   const blink=!hunting||Math.sin(clock*11)>0;
-  E.led.setAttribute('fill',dead_?'#ff4a32':on&&blink?'#ffab55':'#4a2208');
-  E.ledhalo.setAttribute('fill',dead_?'url(#ledred)':'url(#ledglow)');E.ledhalo.setAttribute('opacity',dead_||on&&blink?(hunting?.7:1):0);
+  put(E.led,'fill',dead_?'#ff4a32':on&&blink?'#ffab55':'#4a2208');
+  put(E.ledhalo,'fill',dead_?'url(#ledred)':'url(#ledglow)');put(E.ledhalo,'opacity',dead_||on&&blink?(hunting?.7:1):0);
   const ready=!!track(),pop=clamp(1-(performance.now()-caughtAt)/1200,0,1);
-  E.cdot.setAttribute('fill',pop>0?'#ffe9c4':ready?'#ff9a3d':'#6b3a18');
-  E.cglow.setAttribute('opacity',Math.max(ready?.55:0,pop).toFixed(2));
-  E.ember_.setAttribute('opacity',Math.max(ready?.3:0,pop).toFixed(2));
+  put(E.cdot,'fill',pop>0?'#ffe9c4':ready?'#ff9a3d':'#6b3a18');
+  put(E.cglow,'opacity',Math.max(ready?.55:0,pop).toFixed(2));
+  put(E.ember_,'opacity',Math.max(ready?.3:0,pop).toFixed(2));
 }
 let last=performance.now(),clock=0;
 function frame(ts){
-  const dt=Math.min(.033,Math.max(0,(ts-last)/1000));if(ts)last=ts;clock+=dt;
+  const real=Math.max(0,(ts-last)/1000),dt=Math.min(.033,real);if(ts)last=ts;clock+=dt;
   if((!drag||drag.type==='vol')&&!coast)S_.pos.t=posOf(shown);
   for(let i=0;i<2;i++)for(const k in S_)if(!(drag&&(k==='pos'&&drag.type==='wheel'||k==='ant'&&drag.type==='ant')))spring(S_[k],dt/2);
   const E=els.id,pos=S_.pos.x,L=bandList(),near=clamp(Math.round(pos),0,L.length-1);
@@ -597,25 +604,40 @@ function frame(ts){
   if(booting){boot();lamps();return}
   const busy=on&&state!=='air';
   spin('tw',pos*88);
-  E.ant.setAttribute('transform',`translate(${clamp(S_.ant.x,-.02,1.05)*96} 0)`);
-  const light=clamp(S_.glow.x,0,1)*(busy?.72+.28*Math.random():1-.012*Math.random());
-  E.lamp.setAttribute('opacity',light.toFixed(3));E.halo.setAttribute('opacity',light.toFixed(3));
-  E.digits.setAttribute('opacity',busy&&Math.random()<.18?.5:1);
-  const lv=on&&state==='air'?4+(Math.sin(clock*2)>-.6?1:0):busy?1+(Math.floor(clock*6)%4):0;
-  els.bars.forEach(b=>b.setAttribute('opacity',+b.dataset.i<lv?1:.15));
+  put(E.ant,'transform',`translate(${clamp(S_.ant.x,-.02,1.05)*96} 0)`);
+  const light=clamp(S_.glow.x,0,1)*(busy?.72+.28*Math.random():1);
+  put(E.lamp,'opacity',light.toFixed(3));put(E.halo,'opacity',light.toFixed(3));
+  put(E.digits,'opacity',busy&&Math.random()<.18?.5:1);
+  const lv=on&&state==='air'?4+(Math.sin(performance.now()/500)>-.6?1:0):busy?1+(Math.floor(clock*6)%4):0;
+  els.bars.forEach(b=>put(b,'opacity',+b.dataset.i<lv?1:.15));
   lamps();
   // a catch: the title strip inverts and a spark hops over to FINDS
   const since=(performance.now()-caughtAt)/1000;
-  E.saved.setAttribute('opacity',since<1.8&&!(since<.4&&Math.floor(since*12)%2)?1:0);
-  if(since<1.8)E.savedt.textContent=`● SAVED TO FINDS #${finds.length}`;
+  put(E.saved,'opacity',since<1.8&&!(since<.4&&Math.floor(since*12)%2)?1:0);
+  if(since<1.8&&E.savedt._n!==finds.length)E.savedt.textContent=`● SAVED TO FINDS #${E.savedt._n=finds.length}`;
   const q=clamp(since/.6,0,1),[from,to]=hop,fx=from[0]+(to[0]-from[0])*q,fy=from[1]+(to[1]-from[1])*q-Math.sin(q*Math.PI)*190;
-  for(const el of [E.fly,E.flyhalo]){el.setAttribute('cx',fx);el.setAttribute('cy',fy);el.setAttribute('opacity',since<.6?1:0)}
+  for(const el of [E.fly,E.flyhalo]){if(since<.7){put(el,'cx',fx);put(el,'cy',fy)}put(el,'opacity',since<.6?1:0)}
   // long titles crawl across the screen
   const over=trkW-333;let off=0;
-  if(over>0){scroll+=dt;const run=over/38,c=((scroll%(run+3))+run+3)%(run+3);off=scroll<0?0:clamp(c-1.4,0,run)*38}
-  E.trk.setAttribute('x',47-off);
+  if(over>0){scroll+=Math.min(.3,real);const run=over/38,c=((scroll%(run+3))+run+3)%(run+3);off=scroll<0?0:clamp(c-1.4,0,run)*38}
+  put(E.trk,'x',47-off);
 }
-(function loop(ts){if(ts&&!document.hidden)frame(ts);requestAnimationFrame(loop)})(0);
+// full rate while something moves, 20 a second for tuning flicker and crawling titles, 4 a second at rest
+function pace(){
+  if(booting||drag||coast||performance.now()-caughtAt<1900||Object.values(S_).some(s=>Math.abs(s.t-s.x)>.003||Math.abs(s.v)>.02))return 0;
+  const covered=document.querySelector('.panel.open');
+  return !covered&&(on&&state!=='air'||trkW>333)?50:250;
+}
+function loop(ts){
+  loopR=0;if(document.hidden)return;
+  if(ts)frame(ts);
+  const rest=ts?pace():0;
+  if(rest)loopT=setTimeout(()=>{loopT=0;loopR=requestAnimationFrame(loop)},rest);else loopR=requestAnimationFrame(loop);
+}
+function wake(){if(loopR)return;clearTimeout(loopT);loopT=0;loopR=requestAnimationFrame(loop)}
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)wake()});
+for(const e of ['pointerdown','pointerup','keydown'])document.addEventListener(e,wake,true);
+wake();
 
 // ---------- volume ----------
 let volStep=Math.round(vol*10);
@@ -625,7 +647,8 @@ function setVol(v){
   say('VOL '+'■'.repeat(n)+'□'.repeat(10-n));turnVol();
 }
 function spin(id,travel){
-  const f=els.id[id+'f'];if(!f)return;
+  const f=els.id[id+'f'];if(!f||f._t===travel.toFixed(1))return;
+  f._t=travel.toFixed(1);
   const[face,edge]=teeth(id,travel);if(f.getAttribute('d')===face)return;
   f.setAttribute('d',face);els.id[id+'e'].setAttribute('d',edge);
 }
