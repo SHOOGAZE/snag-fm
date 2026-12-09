@@ -18,6 +18,7 @@ A single-file pocket internet radio for people who dig for music, drawn as a sma
 - **Sound**: recorded clicks for keys, wheels, antenna and switch, a power-on thump, soft static between stations, a tone on a catch
 - **Start-up**: the screen runs a short self-test; touch it to skip
 - **How to**: a one-page card on the first visit, again with **?** in the menu
+- **Easy on the battery**: the case is redrawn only while something moves, and the click engine sleeps when untouched
 - **Local**: presets, favourites and finds stay in your browser, no account
 
 32 stations · 6 bands · interface in EN / RU · portrait and landscape · lock screen controls where the browser supports them.
@@ -50,14 +51,14 @@ A single-file pocket internet radio for people who dig for music, drawn as a sma
   <img src="screenshots/07-landscape.png" alt="Landscape" width="75%">
 </p>
 
-<sub>Track titles in the screenshots are sample data.</sub>
+<sub>Track titles in the screenshots are sample data. The screenshots show the VOL wheel; on iPhone and iPad its place reads S-115.</sub>
 
 ## Stations
 
 | Band | Stations |
 |---|---|
 | Freeform | WFMU, Give the Drummer, Sheena's Jungle Room, FIP, NTS 1, NTS 2, Noods, LYL Radio |
-| Club | Rinse FM, Kiosk Radio, Refuge Worldwide, The Lot Radio, Operator, Intergalactic FM |
+| Club | Rinse FM, Kiosk Radio, Refuge Worldwide, Echobox, Operator, Intergalactic FM |
 | Experimental | dublab, Resonance FM, Cashmere Radio, NTS Slow Focus, The Tube, Memory Lane |
 | Global & Jazz | Worldwide FM, NTS Expansions, Sweat, Island Time |
 | Hip-Hop & Soul | NTS Rap House, Low Key, FIP Hip-Hop, NTS Feelings |
