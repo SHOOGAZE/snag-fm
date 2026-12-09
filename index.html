@@ -46,6 +46,7 @@ h3::after{content:"";flex:1;height:2px;background:#08120f}
 #steps dt{font:800 12px/1.55 ui-monospace,Menlo,monospace;letter-spacing:.04em}
 .scroll #go{display:block;width:100%;margin-top:18px;padding:13px;border-radius:5px;background:#08120f;color:var(--lcd,#a6e6d8);font-weight:700;letter-spacing:.1em}
 @media (orientation:landscape){
+@media(orientation:portrait){#stage{bottom:0}}
 #stage{left:env(safe-area-inset-left);right:env(safe-area-inset-right)}
 .panel{max-width:600px}
 .panel header{padding-top:10px;padding-bottom:8px}
@@ -437,7 +438,7 @@ function landscape(){
   +transport(1246,730,1068,188)
   +bottomRow(1150,952,162);
 }
-const VIEW={portrait:'0 20 1232 2420',landscape:'0 20 2398 1186'};
+const VIEW={portrait:'22 20 1212 2428',landscape:'0 20 2398 1186'};
 function themeDefs(){
   const k=K,st=l=>l.map((c,i)=>`<stop offset="${(i/(l.length-1)).toFixed(2)}" stop-color="${c}"/>`).join('');
   return `<defs><linearGradient id="body" x1="0" y1="0" x2=".25" y2="1">${st(k.panel)}</linearGradient>
@@ -529,7 +530,7 @@ ACT.light=()=>{sfx('light');light_=light_==='teal'?'amber':'teal';save('efir.lig
 const wide=matchMedia('(orientation: landscape)');
 function build(){
   const w=wide.matches;
-  stage.innerHTML=`<svg viewBox="${w?VIEW.landscape:VIEW.portrait}">${DEFS}${themeDefs()}${w?landscape():portrait()}<g pointer-events="none"><circle id="flyhalo" r="46" fill="url(#ledglow)" opacity="0"/><circle id="fly" r="17" fill="#ffb066" opacity="0"/></g></svg>`;
+  stage.innerHTML=`<svg preserveAspectRatio="xMidYMax meet" viewBox="${w?VIEW.landscape:VIEW.portrait}">${DEFS}${themeDefs()}${w?landscape():portrait()}<g pointer-events="none"><circle id="flyhalo" r="46" fill="url(#ledglow)" opacity="0"/><circle id="fly" r="17" fill="#ffb066" opacity="0"/></g></svg>`;
   const mid_=k=>{const b=stage.querySelector(`[data-act="${k}"]`).getBBox();return[b.x+b.width/2,b.y+b.height/2]};
   hop=[mid_('catch'),mid_('finds')];
   lastDigits='';trkText='';count=null;drag=null;coast=false;clearTimeout(timer);press=downEl=null;
