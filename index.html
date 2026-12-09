@@ -82,7 +82,7 @@ c:[
 ['rinse','Rinse FM','LONDON','UK BASS','London · garage, grime, jungle, house','Лондон · гэридж, грайм, джангл, хаус','https://admin.stream.rinse.fm/proxy/rinse_uk/stream'],
 ['kiosk','Kiosk Radio','BRUSSELS','ECLECTIC','Brussels · sets from a kiosk in a park','Брюссель · сеты из будки в парке','https://kioskradiobxl.out.airtime.pro/kioskradiobxl_b'],
 ['refuge','Refuge Worldwide','BERLIN','CLUB / ECLECTIC','Berlin · community radio','Берлин · комьюнити-радио','https://streaming.radio.co/s3699c5e49/listen'],
-['lot','The Lot Radio','BROOKLYN','DJ SETS','Brooklyn · DJ sets from a kiosk on a lot','Бруклин · сеты из будки на пустыре','https://livepeercdn.studio/hls/85c28sa2o8wppm58/index.m3u8'],
+['echo','Echobox','AMSTERDAM','UNDERGROUND','Amsterdam underground community radio','Андеграунд-радио из Амстердама','https://echobox.out.airtime.pro/echobox_a'],
 ['oper','Operator','ROTTERDAM','UNDERGROUND','Rotterdam · European underground','Роттердам · европейский андеграунд','https://origin.streamnerd.nl/operator/operator/icecast.audio'],
 ['ifm','Intergalactic FM','THE HAGUE','ELECTRO / TECHNO','The Hague · electro, techno, cult radio','Гаага · электро, техно, культовое радио','https://radio.intergalactic.fm/1'],
 ],
@@ -144,7 +144,7 @@ ru:{title:'Станции',close:'Закрыть',all:'Все',f:'Фриформ
 let lang=load('efir.lang','en')==='ru'?'ru':'en';
 const tr=()=>I[lang], desc=s=>s[lang];
 let tab='', favs=load('efir.fav',[]), cur=ST.find(s=>s.id===load('efir.last','')), on=false, state='off', dead=new Set();
-const PRE=['wfmu','nts1','fip','kexp','wwfm','dub','rinse','lot','nsf','reso'];
+const PRE=['wfmu','nts1','fip','kexp','wwfm','dub','rinse','echo','nsf','reso'];
 // a stored key that points to a removed station falls back to the factory one
 let pre=load('efir.pre10',PRE).map((id,i)=>ST.some(s=>s.id===id)?id:PRE[i]);
 let vol=load('efir.vol',.7), si=0, end=0, shown=Math.max(0,ST.indexOf(cur));
